@@ -4,7 +4,22 @@
 
 ### Data types
 
+
+
+#### Represent String in C
+They are represented as characters in memory. The end of the string includes a NULL (0) byte. So "ABC" requires 4 bytes `['A','B','C','\0']` <br />
+The only way to find out the length of a C string is to keep reading memory until you find the NULL byte. **C characters are always exactly one byte each**. When you write a string literal "ABC" in an expression the string literal evaluates to a char pointer `(char *)`, which points to the _**first byte/char** of the string_. <br />
+Common ways to initialize a string:
+```c
+char *str = "ABC"; 
+char str[] = "ABC";
+char str[]={'A','B','C','\0'};
+```
+
+
 ### Variable types
+
+
 
 
 
