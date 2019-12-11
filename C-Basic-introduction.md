@@ -3,8 +3,15 @@
 [P6-P10](https://github.com/chrishyland/uni-notes/blob/master/COMP2017/COMP2017FinalNotes.pdf)
 
 ### Data types
-
-
+4 Types:
+- int 
+- char
+- float (single percision)
+- double (double percision)
+#### `void` data type
+- no data
+- used when allocating memory 
+- used for some function defination
 
 #### Represent String in C
 They are represented as characters in memory. The end of the string includes a NULL (0) byte. So "ABC" requires 4 bytes `['A','B','C','\0']` <br />
@@ -18,7 +25,9 @@ char str[]={'A','B','C','\0'};
 
 
 ### Variable types
-
+- **auto**: auto variables are local and private to function. (the default) 
+- **extern**: Globally exist outside of any function. Their values are retained and available to all functions
+- **static**: local to a specific function, but retain their values after a function quit. 
 
 
 
