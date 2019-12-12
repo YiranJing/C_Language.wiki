@@ -85,3 +85,7 @@ $ gcc basic.c && ./a.out
 321312
 43534
 ```
+
+#### [Fork System Call in C](https://linuxhint.com/fork_linux_system_call_c/)
+The `fork()` system function is defined in the headers `sys/types.h` and `unistd.h`. The `wait()` function is defined in the header `sys/wait.h` and the exit() function is defined in the header `stdlib.h`.
+
