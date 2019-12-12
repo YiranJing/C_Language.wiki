@@ -88,4 +88,55 @@ $ gcc basic.c && ./a.out
 
 #### [Fork System Call in C](https://linuxhint.com/fork_linux_system_call_c/)
 The `fork()` system function is defined in the headers `sys/types.h` and `unistd.h`. The `wait()` function is defined in the header `sys/wait.h` and the exit() function is defined in the header `stdlib.h`.
+```
+pid_t fork(void);
+```
+The fork() system function does not accept any argument. It returns an integer of the type `pid_t`. Simple example of fork system call in C:
 
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+void childTask() {
+  printf("Hello World\n");
+}
+ 
+void parentTask() {
+  printf("Main task.\n");
+}
+ 
+int main(void) {
+  pid_t pid = fork();
+ 
+  if(pid == 0) {
+    printf("Child => PPID: %d PID: %d\n", getppid(), getpid());
+	childTask();
+    exit(EXIT_SUCCESS);
+  }
+  else if(pid > 0) {
+    printf("Parent => PID: %d\n", getpid());
+	parentTask();
+    printf("Waiting for child process to finish.\n");
+    wait(NULL);
+    printf("Child process finished.\n");
+  }
+  else {
+    printf("Unable to create child process.\n");
+  }
+ 
+  return EXIT_SUCCESS;
+}
+```
+If the program never signals failure, you can use either `0` or `EXIT_SUCCESS` Run it in terminal:
+```
+$ gcc basic.c && ./a.out
+Parent => PID: 37
+Main task.
+Waiting for child process to finish.
+Child => PPID: 37 PID: 38
+Hello World
+Child process finished.
+```
