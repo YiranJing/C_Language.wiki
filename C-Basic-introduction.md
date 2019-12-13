@@ -120,7 +120,7 @@ int main(void) {
     printf("Parent => PID: %d\n", getpid());
 	parentTask();
     printf("Waiting for child process to finish.\n");
-    wait(NULL);
+    wait(NULL); /*only wait until the child process is completed */
     printf("Child process finished.\n");
   }
   else {
@@ -140,3 +140,7 @@ Child => PPID: 37 PID: 38
 Hello World
 Child process finished.
 ```
+`pid`: the id of `fock`, return `0` in child process, return `child id` in parent process <br />
+`getid()`: the own id of the current process
+
+
