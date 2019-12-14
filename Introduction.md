@@ -151,5 +151,44 @@ print the “character, string, float, integer, octal and hexadecimal values” 
 - `%s` for string variable
 - `%lf` for double 
 - `%x` for hexadecimal variable
+Example:
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+int main () {
+    int *ptr = (int *) malloc(sizeof(int)); // `malloc` stands for memory allocation:
+    *ptr = 10;
+    printf("%p\n", ptr); // prints the address pointed to by the pointer
+    printf("%p\n", &ptr); // prints the address of pointer -- extremely useful when dealing with double pointers*/
+    printf("%d\n", *ptr); // prints the integer content of ptr
+    return 0; 
+}	
+```
+terminal result:
+```
+0x558492a6b2a0
+0x7ffdfc535180
+10
+```
+Another Example:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main () {
+    char *str = (char *) malloc(256 * sizeof(char));
+    /* Note that if we wanted to copy a string into a variable destination, must include the `\0`. */
+    /* Since string is just a char array with a null terminating character at the end */
+    strcpy(str, "Hello there!\0");  // string copy
+    printf("%p\n", str); // print the address in the heap
+    printf("%s\n", str);
+    return 0;
+}	
+```
+```
+0x55d06e2cd2a0
+Hello there!
+```
 
