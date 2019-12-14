@@ -119,7 +119,7 @@ int main () {
 	ptr = var; 
     for ( i = 0; i < MAX; i++) {
         printf("Address of var[%d] = %x\n", i, ptr);  // %x means print hexdecimal
-        printf("Value of var[%d] = %d\n", i, var[i]);
+        printf("Value of var[%d] = %d\n", i, *ptr); // prints the integer content of ptr
         /* move to the next location */
 		ptr++;   // address increase by 4 each time
 	}
