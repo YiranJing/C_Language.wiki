@@ -1,5 +1,5 @@
 #### Reading:
-[Before pointer](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-1%3A-Introduction) <br />
+[This section](https://github.com/angrave/SystemProgramming/wiki/C-Programming%2C-Part-1%3A-Introduction) <br />
 [P6-P10](https://github.com/chrishyland/uni-notes/blob/master/COMP2017/COMP2017FinalNotes.pdf)
 
 ### Data types
@@ -142,5 +142,14 @@ Child process finished.
 ```
 `pid`: the id of `fock`, return `0` in child process, return `child id` in parent process <br />
 `getid()`: the own id of the current process
+
+### `printf`
+print the “character, string, float, integer, octal and hexadecimal values” onto the output screen.
+- `%d` format specifier to display the value of an integer variable.
+- `%c` is used to display character
+- `%f` for float variable
+- `%s` for string variable
+- `%lf` for double 
+- `%x` for hexadecimal variable
 
 
