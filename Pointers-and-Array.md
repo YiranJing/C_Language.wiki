@@ -194,6 +194,15 @@ int main()
 ```
 Since a function’s name can also be used to get functions’ address. see example above, we have removed address operator `&` in assignment. We have also changed function call by removing `*`
 
+#### `malloc` allocate memory on the heap
+There's also `realloc` and `calloc`. Typically used with `sizeof`. e.g. enough space to hold 10 integers
+```c
+int *space = malloc(sizeof(int) * 10);
+```
 
 ***
 ### Arrays
+
+
+
+
