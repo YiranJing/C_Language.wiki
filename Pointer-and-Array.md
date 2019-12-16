@@ -203,6 +203,98 @@ int *space = malloc(sizeof(int) * 10);
 ***
 ### Arrays
 
+Arrays are _indexed collections of the **same** type_. Since strings are just char arrays, we can initialize strings using array-like notation.
+```
+char ary[] = "Hello";
+```
+There is a strong relationship between pointers and arrays. Any operation that is done with accessing indexes of
+arrays can also be done with pointers.
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
+int main () {
+    int a[ 6 ] = { 1, 2, 3, 4, 5, 6 };
+    printf("%d\n", a[0]); // print the first element value in the array
+    
+    // This gets us the memory address of the first index in the array.
+    int *method1 = &a[0]; 
+    printf("%p\n", 
+           method1);
+    
+    // Another alternative since a is an array is to simply go
+    // Gets the address of the first element in array since an array itself is just a pointer to the first element in its array.
+    int *method2 = a;
+    printf("%p\n", method2);
+    
+    // access the 2nd element of the array using pointer arithmetic
+    int *pb = method2+1;
+    printf("%d\n", *pb); // print the value 
+    printf("%p\n", pb); // print address of the second index
+    
+    return 0;
+}	
+```
+```
+1
+0x7ffdddff5ba0
+0x7ffdddff5ba0
+2
+0x7ffdddff5ba4
+```
+### Difference between a pointer and an array
+The array is **mutable**, so we can change its contents, the char pointer ptr points to some `read-only memory`, so we cannot change those contents. See example below:
+```c
+int main () {
+    char ary[] = "Hello";
+    char *ptr = "Hello";
+    // Print out address and contents
+    printf("%p : %s\n", ary, ary);
+    printf("%p : %s\n", ptr, ptr);
+    
+    strcpy(ary, "World"); // OK
+    strcpy(ptr, "World"); // NOT OK - Segmentation fault (crashes)
+    
+    return 0;
+}	
+```
+```
+0x7ffd52f03e82 : Hello
+0x55d77ff9d004 : Hello
+Segmentation fault
+```
+We can, however, unlike the array, we change `ptr` to _point to another piece of memory_:
+```c
+ptr = "World"; // OK!
+ptr = ary; // OK!
+ary = (..anything..) ; // WONT COMPILE
+// ary is doomed to always refer to the original array.
+printf("%p : %s\n", ptr, ptr);
+strcpy(ptr, "World"); // OK because now ptr is pointing to mutable memory (the array)
+```
 
+### Pass arrays into function
+When we want to pass arrays into functions, we are in fact just passing a pointer to the location of the memory of the first element. See example below, `s` is just a pointer so incrementing it by ++ is perfectly fine! 
+```c
+int strlength(char *s){
+      // Gets the length of a char array passed into it.
+      int n;
+      for(n = 0; *s != '\0'; s++)
+        n++; 
+      return n;
+}
 
+int main () {
+    char *ary = "Hello";
+    int (*func)(char *) = &strlength;
+    int n = func(ary);
+    printf("the string length is %d\n", n);
+    return 0;
+}	
+```
+```
+the string length is 5
+```
+
+***
