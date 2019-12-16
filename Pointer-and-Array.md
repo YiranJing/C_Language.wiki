@@ -275,7 +275,7 @@ strcpy(ptr, "World"); // OK because now ptr is pointing to mutable memory (the a
 ```
 
 ### Pass arrays into function
-When we want to pass arrays into functions, we are in fact just passing a pointer to the location of the memory of the first element. See example below, `s` is just a pointer so incrementing it by ++ is perfectly fine! 
+When we want to pass arrays into functions, we are in fact just passing a pointer to the location of the memory of the first element. See example below, **`s` is just a pointer so incrementing it by ++** is perfectly fine! 
 ```c
 int strlength(char *s){
       // Gets the length of a char array passed into it.
@@ -296,5 +296,20 @@ int main () {
 ```
 the string length is 5
 ```
-
+We have to be careful of pre and post operations: both `++x` and x++ are used to increment variable x by 1. the prime difference is that,
+- `++x` i.e. pre-increment operator uses the principle `change-then-use` 
+- `x++` i.e. post-increment operator uses the principle `use-then-change`.
+```c
+char array[] = {'a', 'b', 'c'};
+char *ptr;
+ptr = array;
+printf("%c\n", *(ptr++)); // a
+printf("%c\n", *--ptr); // a
+printf("%c\n", *(ptr++)); // a
+printf("%c\n", *ptr--); // b
+```
 ***
+### `sizeof`
+
+
+
