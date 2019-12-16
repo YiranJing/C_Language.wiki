@@ -310,6 +310,16 @@ printf("%c\n", *ptr--); // b
 ```
 ***
 ### `sizeof`
+The sizeof operator returns the size of the operands in bytes, it depends on what kind of machine you are runing on. See example below:
+```c
+int main () {
+    char ary[] = "Hello";
+    char *ptr = "Hello";
+    
+    printf("%d\n", sizeof(ary)); // 6: the number of bytes required for the entire array (5 chars + zero byte = 6 bytes)
+    printf("%d\n", sizeof(ptr)); // 8: the number bytes required for a pointer (4 or 8 for a 32 bit or 64-bit machine)
+}	
+```
 
 
 
