@@ -116,7 +116,7 @@ int main () {
     int  var[] = {10, 100, 200};
     int  i, *ptr;
     /* let us have array address in pointer */
-	ptr = var; 
+    ptr = var; 
     for ( i = 0; i < MAX; i++) {
         printf("Address of var[%d] = %x\n", i, ptr);  // %x means print hexdecimal
         printf("Value of var[%d] = %d\n", i, *ptr); // prints the integer content of ptr
@@ -138,5 +138,62 @@ Value of var[2] = 200
 
 ***
 ### Function Pointers
+Pointers can also point to functions. The syntax for declaring function pointers is
+```c
+// Suppose int my_function(int x);
+int (*f)(int);
+/*
+f is a pointer, int is argument
+*/
+```
+The parentheses around `*f` are required, because otherwise the declaration `int *f(int*);`would be read as `(int *) f(int*);`. 
+
+Following is a simple example that shows declaration and function call using function pointer:
+```c
+void fun(int a) 
+{ 
+    printf("Value of a is %d\n", a); 
+} 
+  
+int main() 
+{ 
+    // fun_ptr is a pointer to function fun() 
+    /* This is equivalent of following two 
+       void (*fun_ptr)(int); 
+       fun_ptr = &fun;  
+    */ 
+    void (*fun_ptr)(int) = &fun;
+  
+    // Invoking fun() using fun_ptr 
+    (*fun_ptr)(10); 
+  
+    return 0; 
+} 
+```
+```
+Value of a is 10
+```
+which is same as 
+```c
+#include <stdio.h> 
+// A normal function with an int parameter 
+// and void return type 
+void fun(int a) 
+{ 
+    printf("Value of a is %d\n", a); 
+} 
+  
+int main() 
+{  
+    void (*fun_ptr)(int) = fun;  // & removed 
+  
+    fun_ptr(10);  // * removed 
+  
+    return 0; 
+}
+```
+Since a function’s name can also be used to get functions’ address. see example above, we have removed address operator `&` in assignment. We have also changed function call by removing `*`
 
 
+***
+### Arrays
