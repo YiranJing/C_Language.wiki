@@ -13,6 +13,50 @@
 - used when allocating memory 
 - used for some function defination
 
+#### `Enums`
+Map names to integers from 0. See example below, `Mon = 0`, `Tue = 1` etc.
+```c
+#include<stdio.h> 
+  
+enum week{Mon, Tue, Wed, Thur, Fri, Sat, Sun}; 
+  
+int main() 
+{ 
+    enum week day;  // "day" is defined as the variable of type week. 
+    day = Wed; 
+    printf("%d\n",day);
+    day ++;
+    printf("%d\n",day);
+    return 0; 
+}  
+```
+```
+2
+3
+```
+#### `Typedef` define new types
+```c
+#include <stdio.h>
+#include <string.h>
+ 
+typedef struct Books {
+   char *title;
+   int book_id;
+} Book;
+ 
+int main( ) {
+
+   Book book;
+   book.title = "Conversation with God";
+   book.book_id = 234;
+    
+   printf( "Book title : %s\n", book.title);
+   printf( "Book book_id : %d\n", book.book_id);
+
+   return 0;
+}
+```
+
 ***
 
 
@@ -248,3 +292,59 @@ int main () {
 Hello there!
 ```
 
+### `Strcat`
+It takes two arguments, i.e, two strings or character arrays, and stores the resultant concatenated string in the _first_ string specified in the argument":
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main () {
+   char str[] = "hello"; 
+   char str2[] = "world";
+   strcat(str, str2);
+   printf("Final destination string : |%s|\n", str);
+   
+   return(0);
+}
+```
+### `Strlen`
+`strlen(const char *s)` 
+```c
+char my_string[] = "cat";
+strlen(my_string); // Gives us back 3! Sometimes we may need 4 for the \0 byte.
+```
+### `Strcmp`
+compares the string _pointed to_, by str1 to the string pointed to by str2.: `int strcmp(const char *s1, const char *s2)`
+```c
+strcmp(string_one, string_two);
+// 0: They are equal.
+// <0: string_one comes before string_two in lexicographic ordering.
+// >0: string_two comes before string_one in lexicographic ordering.
+```
+### `Strtok`
+takes a string and tokenizes it:
+```c
+#include <string.h>
+#include <stdio.h>
+int main () {
+   char str[] = "This-is-some-cool-stuff";
+   const char s[2] = "-"; // This is the delimiter we will split the string up by.
+   char *token;
+   /* get the "first" token */
+   token = strtok(str, s);
+   /* walk through other tokens */
+   while( token != NULL ) {
+         printf( " %s\n", token );
+         // This gets us the next token.
+         token = strtok(NULL, s);
+      }
+      return(0);
+}
+```
+```
+This
+is
+some
+cool
+stuff
+```
