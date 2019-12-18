@@ -194,6 +194,42 @@ int main()
 ```
 Since a function’s name can also be used to get functions’ address. see example above, we have removed address operator `&` in assignment. We have also changed function call by removing `*`
 
+#### Tricky examples
+```c
+int* f1(int *p) {
+    *p = 42;
+    return p;
+} // This code is correct;
+```
+```c
+char* f2() {
+    char p[] = "Hello";
+    return p;
+} // Incorrect!
+/* An array p is created on the stack for the correct size to hold H,e,l,l,o, and a null byte i.e. (6) bytes. 
+This array is stored on the stack and is invalid after we return from f2./*
+```
+```c
+char* f4() {
+    static char p[] = "Hello";
+    return p;
+} // OK
+/*
+The array is static meaning it exists for the lifetime of the process (static variables are not on the heap or the stack
+*/
+```
+```c
+char* f3() {
+    char *p = "Hello";
+    return p;
+} // OK
+/* p is a pointer. It holds the address of the string constant. The string constant is unchanged and valid even after f3 returns. */
+```
+
+
+
+
+
 #### `malloc` allocate memory on the heap
 There's also `realloc` and `calloc`. Typically used with `sizeof`. e.g. enough space to hold 10 integers
 ```c
