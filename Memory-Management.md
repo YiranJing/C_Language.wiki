@@ -4,3 +4,5 @@
 
 
 You’re placing things on the heap every time you use `malloc` to allocate memory for something. Any other call that goes like `int i`; is stack memory. Knowing this is really important so that you can easily find errors in your program and further improve your Segfault error search.
+
+static variables are not on the heap or the stack
