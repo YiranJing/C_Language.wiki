@@ -348,3 +348,28 @@ some
 cool
 stuff
 ```
+### Memory Mismanagement
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+ 
+int main(void) {
+  char* hello_string = malloc(14); // allocated space for 14 bytes
+                      ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
+  // hello_string ----> | g | a | r | b | a | g | e | g | a | r | b | a | g | e |
+                       ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
+  hello_string = "Hello Bhuvan!";
+  // (constant string in the text segment)
+  // hello_string ----> [ "H" , "e" , "l" , "l" , "o" , " " , "B" , "h" , "u" , "v" , "a" , "n" , "!" , "\0" ]
+                       ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
+  // memory_leak -----> | g | a | r | b | a | g | e | g | a | r | b | a | g | e |
+                       ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
+  hello_string[9] = 't'; //Segmentation fault
+   
+  return 0;
+}
+```
