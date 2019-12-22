@@ -348,15 +348,19 @@ some
 cool
 stuff
 ```
+### `strcpy`
+```c
+char *strcpy(char *dest, const char *src)
+```
+- `dest` − This is the pointer to the destination array where the content is to be copied.
+- `src` − This is the string to be copied.
+
 ### Memory Mismanagement
 ```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
+#include <string.h>
 
- 
 int main(void) {
   char* hello_string = malloc(14); // allocated space for 14 bytes
                       ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
@@ -369,7 +373,23 @@ int main(void) {
   // memory_leak -----> | g | a | r | b | a | g | e | g | a | r | b | a | g | e |
                        ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
   hello_string[9] = 't'; //Segmentation fault
-   
   return 0;
 }
 ```
+We allocated space for 14 bytes, reassigned the pointer and successfully segfaulted! Remember to keep track of what your pointers are doing. What you probably wanted to do was use a function `strcpy`:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+  char* hello_string = malloc(14); // allocate memory on heap
+  
+  //hello_string = "Hello Bhuvan!";
+  strcpy(hello_string, "Hello Bhuvan!"); // copies the string pointed to
+
+  hello_string[9] = 't'; // No error now
+  return 0;
+}
+```
+
