@@ -7,7 +7,7 @@
 ## Structure
 A structure is a `user-defined data type` in C. A structure creates a data type that can be used to _group items_ of possibly different types into a single type. That is, Structures provide a method for packing together data of different types.
 
-You can think structures are like arrays except they can hold items of different types. Note that structs are **stored in contiguous blocks of memory** just like arrays!
+You can think structures are like arrays except they can **hold items of different types**. Note that structs are **stored in piece of contiguous memory** just like arrays!
 
 `struct` keyword is used to create a structure. 
 ```c
