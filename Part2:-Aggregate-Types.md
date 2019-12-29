@@ -1,6 +1,6 @@
 ### Content:
 1. Structure
-
+2. Unions
 
 
 ***
@@ -167,4 +167,43 @@ struct __attribute__((packed, aligned(4))) picture{
            ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
 picture = |       |               |       |               |
            ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
+```
+
+***
+## Unions
+A union is a special data type available in C that allows to store different data types in the same memory location. You can define a union with many members, but **only one member can contain a value at any given time**. Unions provide an efficient way of using the **same memory location(( for multiple-purpose.
+
+The memory occupied by a union will be large enough to hold the largest member of the union. For example, in the above example, Data type will occupy 20 bytes of memory space because this is the maximum space which can be occupied by a character string. To access any member of a union, we use the _member access operator (.)_
+```c
+#include <stdio.h>
+#include <string.h>
+ 
+union Data {
+   int i;
+   float f;
+   char str[20];
+};
+ 
+int main( ) {
+   union Data data;        
+   printf( "Memory size occupied by data : %d\n", sizeof(data)); //20 
+   
+   /* Accessing Union Members */
+   // version 1
+   data.i = 10;
+   data.f = 220.5;
+   strcpy( data.str, "C Programming");
+
+   printf( "data.i : %d\n", data.i); // data.i : 1917853763
+   printf( "data.f : %f\n", data.f); // data.f : 4122360580327794860452759994368.000000
+   printf( "data.str : %s\n", data.str); // data.str : C Programming
+
+   // version 2
+   data.i = 10;
+   printf( "data.i : %d\n", data.i); // data.i : 10
+   data.f = 220.5;
+   printf( "data.f : %f\n", data.f);  // data.f : 220.500000
+   strcpy( data.str, "C Programming");
+   printf( "data.str : %s\n", data.str); // data.str : C Programming
+}
 ```
