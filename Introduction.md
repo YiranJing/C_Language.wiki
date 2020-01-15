@@ -129,7 +129,27 @@ char str[]={'A','B','C','\0'};
 - **extern**: Globally exist outside of any function. Their values are retained and available to all functions
 - **static**: local to a specific function, but retain their values after a function quit. 
 
+While static variables have scope over the file containing them making them accessible only inside a given file, global variables can be accessed outside the file too.
 
+```c
+#include<stdio.h>
+int runner()
+{
+    static int count = 0; 
+    count++;
+    return count;
+}
+
+int main()
+{
+    printf("%d ", runner());
+    printf("%d ", runner());
+    return 0;
+}
+```
+```
+1 2
+```
 
 
 ### Basic commands
