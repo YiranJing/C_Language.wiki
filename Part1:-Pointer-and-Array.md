@@ -1,15 +1,27 @@
 #### Reference:
 1. [P11-P20](https://github.com/chrishyland/uni-notes/blob/master/COMP2017/COMP2017FinalNotes.pdf)
 2. [This section](https://github.com/angrave/SystemProgramming/wiki/C-Programming,-Part-1:-Introduction)
+3. [Pointers](https://www.learn-c.org/en/Pointers)
+### Why pointers:
+They are used for several reasons, such as:
+- Strings
+- Dynamic memory allocation
+- Sending function arguments by reference
+- Building complicated data structures
+- Pointing to functions
+- Building special data structures (i.e. Tree, Tries, etc...)
 
 ### What is pointer? 
-**Pointers are just memory addresses**. **which themselves are just numeric values**.<br /> 
+**Pointers are just memory addresses** that points to a value, instead of holding the actual value itself. **which themselves are just numeric values**.<br /> 
 The type of pointer indicates what type of object they point to.<br />
 The type of the pointer is useful - **_it tells the compiler how many bytes need to be read/written_**
 
 [Memory Introduction](https://github.com/YiranJing/Skills-Applications-for-Data-Science/wiki/Part2:-Memory)
 
 [Hexadecimal Notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a)
+
+
+
 ####  Declare a pointer in C
 ```c
 int *ptr1;
@@ -20,6 +32,18 @@ void *ptr_two; /* Generic point and can point to anything by casting it. */
 Pointers that do not point anywhere are assigned the special NULL (0) value.  <br />
 We note that pointers are `unsigned numbers`. This is because we can't have negative memory addresses.
 
+```c
+char * name = "John";
+```
+This line above does three things:
+- It allocates a local (stack) variable called `name`, which is a pointer to a single character.
+- It causes the string "John" to appear somewhere in the program memory (after it is compiled and executed, of course).
+- It initializes the name argument to point to where the J character resides at (which is followed by the rest of the string in the memory). If we try to access the name variable as an array, it will work, and will return the ordinal value of the character J, since the name variable actually points exactly to the beginning of the string. 
+```c
+assert(*name == 'J');  // The first character at address name will be 'a'
+assert(name[1] == 'h'); // name[1] actually dereferences a pointer c
+assert(*(name + 1) == 'h');  // Another notation for name[1]
+```
 #### `void pointer`
 A pointer without a type. You can think of this as a `raw pointer`, or just a memory address. Void pointers are used when 
 1. a datatype you're dealing with is unknown 
@@ -46,6 +70,24 @@ int main()
 A `printf` format specifier follows the form `%[flags][width][.precision][length]` specifier.
 - `u` is a specifier meaning "unsigned decimal integer".
 - `l` is a length modifier meaning "long".
+
+#### Dereferencing
+Dereferencing is the act of referring to **where the pointer points**, instead of the memory address. That is, Dereferencing is used to access or manipulate data contained in memory location pointed to by a pointer `*`.
+
+Example:
+```c
+/* define a local variable a */
+int a = 1;
+/* define a pointer variable, and point it to a using the & operator */
+/* used the & operator to point at the variable a */
+int * pointer_to_a = &a;
+
+/* both of them will print 1*/
+printf("The value a is %d\n", a);
+printf("The value of a is also %d\n", *pointer_to_a);
+```
+
+
 
 
 ***
