@@ -31,6 +31,31 @@ free(myperson);
 ```
 Note that the `free` does not delete the myperson variable itself, it simply releases the data that it points to. The myperson variable will still point to somewhere in the memory - but after calling myperson we are not allowed to access that area anymore. 
 
+#### Dynamic allocation for array 
+
+```c
+// Allocated five contiguous bytes of memory to store five characters
+int n = 5;
+char *pvowels = (char *) malloc(n * sizeof(char));
+int i;
+
+pvowels[0] = 'A';
+pvowels[1] = 'E';
+*(pvowels + 2) = 'I';
+pvowels[3] = 'O';
+*(pvowels + 4) = 'U';
+
+// Use array notations to traverse the blocks of memory as pvowels as if it is an array
+for (i = 0; i < n; i++) {
+    printf("%c \n", pvowels[i]);
+}
+
+free(pvowels);
+```
+We used array notations to traverse the blocks of memory as if pvowels is an array. However, remember that pvowels actually is a pointer. **Pointers and arrays, in general, are not the same thing.**
+
+So when is this useful? Remember that while declaring an array, the number of elements that it would contain must be known beforehand. Therefore, in some scenarios it might happen that the space allocated for an array is either too less than the desired space or too much more. However, by using dynamic memory allocation, one can allocate just as much memory as required by a program. Moreover, unused memory can be freed as soon as it is no longer required by invoking the free() function. On the downside, with dynamic memory allocation, one must responsibly call free() wherever relevant. Otherwise, memory leaks would occur.
+
 
 ### havenot done: !!!
 https://github.com/angrave/SystemProgramming/wiki/Memory%2C-Part-1%3A-Heap-Memory-Introduction
