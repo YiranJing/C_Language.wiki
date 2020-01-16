@@ -86,9 +86,28 @@ int * pointer_to_a = &a;
 printf("The value a is %d\n", a);
 printf("The value of a is also %d\n", *pointer_to_a);
 ```
+The following two examples can get same output: 
+```c
+void addone(int n) {
+    n++;
+}
 
+int n;
+printf("Before: %d\n", n);
+addone(n);
+printf("After: %d\n", n);
+```
+```c
+void addone(int * n) {
+    (*n)++;
+}
 
-
+int n;
+printf("Before: %d\n", n);
+addone(&n);
+printf("After: %d\n", n);
+```
+The difference is that the second version of addone receives a pointer to the variable n as an argument, and then it can manipulate it, because it knows where it is in the memory.
 
 ***
 
