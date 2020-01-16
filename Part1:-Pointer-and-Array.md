@@ -318,7 +318,8 @@ int main () {
     // This gets us the memory address of the first index in the array.
     int *method1 = &a[0]; 
     printf("%p\n", 
-           method1);
+           method1); # print address
+    printf("%d\n", *method1); # print value 
     
     // Another alternative since a is an array is to simply go
     // Gets the address of the first element in array since an array itself is just a pointer to the first element in its array.
@@ -336,6 +337,7 @@ int main () {
 ```
 1
 0x7ffdddff5ba0
+1
 0x7ffdddff5ba0
 2
 0x7ffdddff5ba4
@@ -361,15 +363,33 @@ int main () {
 0x55d77ff9d004 : Hello
 Segmentation fault
 ```
-We can, however, unlike the array, we change `ptr` to _point to another piece of memory_:
+Another example 
 ```c
-ptr = "World"; // OK!
-ptr = ary; // OK!
-ary = (..anything..) ; // WONT COMPILE
-// ary is doomed to always refer to the original array.
-printf("%p : %s\n", ptr, ptr);
-strcpy(ptr, "World"); // OK because now ptr is pointing to mutable memory (the array)
+char vowels[] = {'A', 'E', 'I', 'O', 'U'};
+char *pvowels = &vowels;
+int i;
+
+// Print the addresses
+/* the following three methods are same */
+printf("&vowels[%d]: %u",  2, &vowels[2]);
+printf("pvowels + %d: %u", 2, pvowels + 2);
+printf("vowels + %d: %u",  2, vowels + 2);
+
+// Print the values
+/* the following three methods are same */
+printf("vowels[%d]: %c", 2, vowels[2]);
+printf("*(pvowels + %d): %c", 2, *(pvowels + 2));
+printf("*(vowels + %d): %c", 2, *(vowels + 2));
 ```
+- `&vowels[i]` gives the memory location of the ith element of the array vowels. Moreover, since this is a character array, each element occupies one byte so that the consecutive memory addresses are separated by a single byte. 
+- We also created a pointer, `pvowels`, and assigned the address of the array vowels to it. `pvowels + i` is Pointer Arithmetics. 
+- The output shown above indicates that **`&vowels[i]` and `pvowels + i` are equivalent**.
+- `pvowels + i` and `vowels + i` returns the same thing — address of the ith element of the array vowels. And `*(pvowels + i)` and `*(vowels + i)` both return the ith element of the array vowels. _**This is because the name of an array itself is a (constant) pointer to the first element of the array**_. In other words, the notations vowels, &vowels[0], and vowels + 0 all point to the same location.
+
+
+
+
+
 
 ### Pass arrays into function
 When we want to pass arrays into functions, we are in fact just passing a pointer to the location of the memory of the first element. See example below, **`s` is just a pointer so incrementing it by ++** is perfectly fine! 
