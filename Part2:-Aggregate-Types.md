@@ -1,6 +1,7 @@
 ### Content:
 1. Structure
 2. Unions
+3. Linked List
 
 
 ***
@@ -71,112 +72,6 @@ void move(Point * p) {
     p->x++;
     p->y++;
 }
-```
-
-
-
-
-***
-
-## Memory Alignment
-
-#### Alignment requirements
-on modern processors, the way your compiler lays out basic datatypes in memory is constrained in order to make memory accesses faster.
-- each type except char has an `alignment requirement`; 
-- `chars` can start on any byte address
-- 2-byte `shorts` must start on an even address
-- 4-byte `ints` or `floats` must start on an address divisible by 4
-- 8-byte `longs` or `doubles` must start on an address divisible by 8
-- Signed or unsigned makes no difference.
-### padding 
-Padding is a technique for `reducing the memory` footprint of programs in compiled languages with C-like structures - manually `repacking` these declarations for reduced size.
-
-#### Example
-```c
-struct student
-{
-       int id1;
-       int id2;
-       char a;
-       char b;
-       float percentage;
-};
-```
-As per C concepts, int and float datatypes occupy 4 bytes each and char datatype occupies 1 byte for 32 bit processor. So, only `14` bytes (4+4+1+1+4) should be allocated for above structure.
-But, this is wrong.
-
-Reason: Architecture of a computer processor is such a way that it can read 1 word (_4 bytes for 32 bit processor and 8 bytes for 64 bit processor_) from memory at a time. To make use of this advantage, memory is arranged as a group of 4 bytes in 32 bit processor and 8 bytes in 64 bit processor. Suppose we use 32-bit machine: then
-```c
-#include <stdio.h>
-#include <string.h>
- 
-/*  Below structure1 and structure2 are same. 
-    They differ only in member's allignment */
- 
-struct structure1 
-{
-       int id1;
-       int id2;
-       char name;
-       char c;
-       float percentage;
-};
- 
-struct structure2 
-{
-       int id1;
-       char name;
-       int id2;
-       char c;
-       float percentage;                      
-};
- 
-int main() 
-{
-    struct structure1 a;
-    struct structure2 b;
- 
-    printf("size of structure1 in bytes : %d\n", 
-            sizeof(a));
- 
-    printf("   \n\nsize of structure2 in bytes : %d\n",
-                   sizeof(b));
-    
-    return 0;
-}
-```
-output
-```
-size of structure1 in bytes : 16
-size of structure2 in bytes : 20
-```
-Another example (On 32-bit machine)
-```c
-struct picture{
-    int height;
-    pixel** data;
-    int width;
-    char* enconding;
-}
-           height   slop1       data        width   slop2  encoding
-           ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
-picture = |       |       |               |       |       |               |
-           ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
-slop has 4 char
-```
-we can use `#pragma pack ( 1 )`
-```c
-struct __attribute__((packed, aligned(4))) picture{
-    int height;
-    pixel** data;
-    int width;
-    char* enconding;
-}
-// Will look like this
-           height       data        width     encoding
-           ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___ ___
-picture = |       |               |       |               |
-           ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾ ‾‾‾
 ```
 
 ***
