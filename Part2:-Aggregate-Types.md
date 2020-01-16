@@ -65,6 +65,16 @@ int main()
    return 0; 
 }
 ```
+Let's say we want to create a function which moves a point forward in both x and y directions, called move. Instead of sending two pointers, we can now send only one pointer to the function of the point structure:
+```c
+void move(Point * p) {
+    p->x++;
+    p->y++;
+}
+```
+
+
+
 
 ***
 
