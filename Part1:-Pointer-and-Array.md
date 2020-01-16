@@ -93,9 +93,9 @@ void addone(int n) {
 }
 
 int n;
-printf("Before: %d\n", n);
+printf("Before: %d\n", n);  # 0
 addone(n);
-printf("After: %d\n", n);
+printf("After: %d\n", n);  # 0
 ```
 ```c
 void addone(int * n) {
@@ -103,10 +103,10 @@ void addone(int * n) {
 }
 
 int n;
-printf("Before: %d\n", n);
+printf("Before: %d\n", n); # 0
 addone(&n);
-printf("After: %d\n", n);
-```
+printf("After: %d\n", n);  # 1
+``` 
 The difference is that the second version of addone receives a pointer to the variable n as an argument, and then it can manipulate it, because it knows where it is in the memory.
 
 ***
