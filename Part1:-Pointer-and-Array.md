@@ -7,7 +7,7 @@
 The type of pointer indicates what type of object they point to.<br />
 The type of the pointer is useful - **_it tells the compiler how many bytes need to be read/written_**
 
-[What is memory](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Virtual-Memory)
+[Memory Introduction](https://github.com/YiranJing/Skills-Applications-for-Data-Science/wiki/Part2:-Memory)
 
 [Hexadecimal Notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a)
 ####  Declare a pointer in C
