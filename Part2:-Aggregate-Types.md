@@ -156,6 +156,33 @@ head->next->next = NULL;
 ```
 
 ### Iterating over a list
+We need to use a current pointer that will keep track of the node we are currently printing. After iterate the value of the current node, we set the current pointer to the next node, until we've reached the end of the list (the next node is NULL):
+```c
+void print_list(node_t * head) {
+    node_t * current = head;
+    while (current != NULL) {
+        printf("%d\n", current->val);
+        current = current->next;
+    }
+}
+```
+### Add node to the list
+#### Adding an item to the end of the list
+```c
+void push(node_t * head, int val) {
+    node_t * current = head;
+    
+    /* Iterate over all the members of the linked list */
+    while (current->next != NULL) {
+        current = current->next;
+    } 
 
+    /* now we can add a new variable */
+    current->next = (node_t *) malloc(sizeof(node_t));
+    current->next->val = val;
+    current->next->next = NULL;
+}
+```
+#### Adding an item to the beginning of the list 
 
 
