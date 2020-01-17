@@ -76,7 +76,7 @@ void move(Point * p) {
 
 ***
 ## Unions
-A union is a special data type available in C that allows to store different data types in the same memory location. You can define a union with many members, but **only one member can contain a value at any given time**. Unions provide an efficient way of using the **same memory location(( for multiple-purpose.
+A union is a special data type available in C that allows to store different data types in the same memory location. You can define a union with many members, but **only one member can contain a value at any given time**. Unions provide an efficient way of using the **same memory location**.
 
 The memory occupied by a union will be large enough to hold the largest member of the union. For example, in the above example, Data type will occupy 20 bytes of memory space because this is the maximum space which can be occupied by a character string. To access any member of a union, we use the _member access operator (.)_
 ```c
@@ -112,3 +112,50 @@ int main( ) {
    printf( "data.str : %s\n", data.str); // data.str : C Programming
 }
 ```
+## Linked List 
+Linked lists is a kind of _dynamic data structure_ that uses pointers for its implementation. Essentially, linked lists function as an array that can grow and shrink as needed, from any point in the array.
+
+Linked lists have a few advantages over arrays:
+- Items can be added or removed from the middle of the list
+- There is no need to define an initial size
+
+Linked lists also have a few disadvantages:
+- There is no "random" access - it is impossible to reach the nth item in the array without first iterating over all items up until that item. This means we have to start from the beginning of the list and count how many times we advance in the list until we get to the desired item.
+- Dynamic memory allocation and pointers are required.
+- Linked lists have a much larger overhead over arrays, since linked list items are dynamically allocated and each item in the list also must store an additional pointer.
+
+Linked list is **a set of dynamically allocated nodes, each node contains one value and one pointer.** The pointer always points to the next member of the list. If the pointer is NULL, then it is the last node in the list. `HEAD` is the first variable in the list.
+```
+              ------------------------------              ------------------------------
+             |              |             |            \ |              |             |
+  HEAD  ---->|     DATA     |     NEXT    |--------------|     DATA     |     NEXT    |---->NULL
+             |              |             |            / |              |             |
+              ------------------------------              ------------------------------
+```
+### Create a linked list in C
+```c
+/* Define a linked list node */
+typedef struct node {
+    int val;
+    struct node * next;
+} node_t;
+
+/* define the head */
+node_t * head = NULL;
+head = (node_t *) malloc(sizeof(node_t));
+if (head == NULL) {
+    return 1;
+}
+head->val = 1;
+head->next = NULL;
+
+/* Add a variable to the end of the list */
+head->next = (node_t *) malloc(sizeof(node_t));
+head->next->val = 2;
+head->next->next = NULL;
+```
+
+### Iterating over a list
+
+
+
