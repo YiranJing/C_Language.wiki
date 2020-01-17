@@ -112,6 +112,9 @@ int main( ) {
    printf( "data.str : %s\n", data.str); // data.str : C Programming
 }
 ```
+
+***
+
 ## Linked List 
 Linked lists is a kind of _dynamic data structure_ that uses pointers for its implementation. Essentially, linked lists function as an array that can grow and shrink as needed, from any point in the array.
 
@@ -184,5 +187,93 @@ void push(node_t * head, int val) {
 }
 ```
 #### Adding an item to the beginning of the list 
+```c
+void push(node_t ** head, int val) {
+    // 1. Create a new item and set its value
+    node_t * new_node;
+    new_node = (node_t *) malloc(sizeof(node_t));
+    new_node->val = val;
+    // 2. Link the new item to point to the head of the list
+    new_node->next = *head;
+    // 3. Set the head of the list to be our new item
+    *head = new_node;
+}
+```
+### Remove items
+#### Removing the first item
+```c
+int pop(node_t ** head) {
+    // 1. Take the next item that the head points to and save it
+    int retval = -1;
+    node_t * next_node = NULL;
+    if (*head == NULL) { // empty list 
+        return -1;
+    }
+    next_node = (*head)->next;
+    // 2. Free the head item
+    retval = (*head)->val;
+    free(*head);
+    // 3. Set the head to be the next item that we've stored on the side
+    *head = next_node;
+    return retval;
+}
+```
+#### Removing the last item of the list
+Removing the last item from a list is very similar to adding it to the end of the list, but with one big exception - since we have to change one item before the last item, we actually have to **look two items** ahead and see if the next item is the last one in the list:
+```c
+int remove_last(node_t * head) {
+    int retval = 0;
+    /* if there is only one item in the list, remove it */
+    if (head->next == NULL) {
+        retval = head->val;
+        free(head);
+        return retval;
+    }
 
+    /* get to the second to last node in the list */
+    node_t * current = head;
+    while (current->next->next != NULL) {
+        current = current->next;
+    }
 
+    /* now current points to the second to last item of the list, so let's remove current->next */
+    retval = current->next->val;
+    free(current->next);
+    current->next = NULL;
+    return retval;
+}
+```
+#### Removing a specific item
+To remove a specific item from the list, either by its index from the beginning of the list or by its value, we will need to go over all the items, continuously looking. Here is the algorithm:
+1. Iterate to the node before the node we wish to delete
+2. Save the node we wish to delete in a temporary pointer
+3. Set the previous node's next pointer to point to the node after the node we wish to delete
+4. Delete the node using the temporary pointer
+```c
+int remove_by_index(node_t ** head, int n) {
+    int i = 0;
+    int retval = -1;
+    node_t * current = *head;
+    node_t * temp_node = NULL;
+
+    if (n == 0) {
+        return pop(head);
+    }
+    // 1. Iterate to the node before the node we wish to delete
+    for (i = 0; i < n-1; i++) {
+        if (current->next == NULL) {
+            return -1;
+        }
+        current = current->next;
+    }
+    // 2. Save the node we wish to delete in a temporary pointer
+    temp_node = current->next;
+    retval = temp_node->val;
+    // 3. Set the previous node's next pointer to point to the node after the node we wish to delete
+    current->next = temp_node->next;
+    // 4. Delete the node using the temporary pointer
+    free(temp_node);
+
+    return retval;
+}
+```
