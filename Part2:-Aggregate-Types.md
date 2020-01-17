@@ -126,11 +126,11 @@ Linked lists also have a few disadvantages:
 
 Linked list is **a set of dynamically allocated nodes, each node contains one value and one pointer.** The pointer always points to the next member of the list. If the pointer is NULL, then it is the last node in the list. `HEAD` is the first variable in the list.
 ```
-              ------------------------------              ------------------------------
-             |              |             |            \ |              |             |
-  HEAD  ---->|     DATA     |     NEXT    |--------------|     DATA     |     NEXT    |---->NULL
-             |              |             |            / |              |             |
-              ------------------------------              ------------------------------
+            ------------------------------        ------------------------------
+           |              |             |      \ |              |             |
+ HEAD ---->|     DATA     |     NEXT    |-------| .    DATA     |     NEXT    |----> NULL
+           |              |             |      / |              |             |
+            ------------------------------        ------------------------------
 ```
 ### Create a linked list in C
 ```c
