@@ -242,7 +242,7 @@ address: c23ec2d4 - has value 20
 
 ***
 ## Function Pointers
-Pointers can also point to functions. The syntax for declaring function pointers is
+Pointers can also point to functions. It points to code (rather than data like what we are normally used to) and stores the start of executable code. The syntax for declaring function pointers is
 ```c
 // Suppose int my_function(int x);
 int (*f)(int);
