@@ -2,6 +2,16 @@
 1. [P11-P20](https://github.com/chrishyland/uni-notes/blob/master/COMP2017/COMP2017FinalNotes.pdf)
 2. [This section](https://github.com/angrave/SystemProgramming/wiki/C-Programming,-Part-1:-Introduction)
 3. [Pointers](https://www.learn-c.org/en/Pointers)
+
+### Contents:
+1. Pointer
+2. Pointer Arithmetics
+3. Function Pointers
+4. Arrays
+
+***
+
+## Pointers
 ### Why pointers:
 They are used for several reasons, such as:
 - Strings
@@ -111,7 +121,7 @@ The difference is that the second version of addone receives a pointer to the va
 
 ***
 
-### Pointer arithmetic
+## Pointer arithmetic
 - Since pointers in C are just addresses, which themselves are just numeric values. Hence, we can do arithmetic operations just as if they were values like 5, 32, or 1999932. 
 - The only arithmetic operations we can perform on pointers are `++`, `--`, `+`, and `-`
 - **the pointer type is used to tell us how much to increment the pointer by**
@@ -196,9 +206,42 @@ Value of var[1] = 100
 Address of var[2] = 41e6c7c4
 Value of var[2] = 200
 ```
+Another example
+```c
+#include <stdio.h>
+int main()
+{
+    int intarray[5] = {10,20,30,40,50};
+
+    int i;
+    for(i = 0; i < 5; i++)
+        printf("intarray[%d] has value %d - and address @ %x\n", i, intarray[i], &intarray[i]);
+
+    int *intpointer = &intarray[4]; //point to the 5th element in the array
+    printf("address: %x - has value %d\n", intpointer, *intpointer); //print the address of the 5th element
+
+    intpointer--; //now decrease the point's address so it points to the 4th element in the array
+    printf("address: %x - has value %d\n", intpointer, *intpointer); //print the address of the 4th element
+
+    intpointer -= 2; //now shift by two the point's address so it points to the 42th element in the array
+    printf("address: %x - has value %d\n", intpointer, *intpointer); //print the addres of the 2th element
+    
+    return 0;
+}
+```
+```
+intarray[0] has value 10 - and address @ c23ec2d0
+intarray[1] has value 20 - and address @ c23ec2d4
+intarray[2] has value 30 - and address @ c23ec2d8
+intarray[3] has value 40 - and address @ c23ec2dc
+intarray[4] has value 50 - and address @ c23ec2e0
+address: c23ec2e0 - has value 50
+address: c23ec2dc - has value 40
+address: c23ec2d4 - has value 20
+```
 
 ***
-### Function Pointers
+## Function Pointers
 Pointers can also point to functions. The syntax for declaring function pointers is
 ```c
 // Suppose int my_function(int x);
@@ -206,6 +249,9 @@ int (*f)(int);
 /*
 f is a pointer, int is argument
 */
+
+char* (*pf)(int*)
+/* `pf` is the function pointer; `char*` is the return type of that function; `int*` is the type of the argument.
 ```
 The parentheses around `*f` are required, because otherwise the declaration `int *f(int*);`would be read as `(int *) f(int*);`. 
 
@@ -298,7 +344,7 @@ int *space = malloc(sizeof(int) * 10);
 ```
 
 ***
-### Arrays
+## Arrays
 
 Arrays are _indexed collections of the **same** type_. Since strings are just char arrays, we can initialize strings using array-like notation.
 ```
