@@ -78,7 +78,7 @@ int main() {
 
    /* allocate memory dynamically */
    description = malloc( 30 * sizeof(char) );
-   strcpy( description, "I'm a 4-th year students. ");
+   strcpy( description, "I'm 4-th year student. ");
 	
    /* suppose you want to store bigger description */
    description = realloc( description, 100 * sizeof(char) );
@@ -93,7 +93,7 @@ int main() {
 ```
 ```
 Name = Yiran Jing
-Description: I'm a 4-th year students. And I love crossfit!
+Description: I'm 4-th year student. And I love crossfit!
 ```
 
 
