@@ -5,6 +5,9 @@
 
 You’re placing things on the `heap` every time you use `malloc` to allocate memory for something. Any other call that goes like `int i`; is `stack` memory. And static variables are not on the heap or the stack
 
+### Contents:
+1. Dynamic allocation
+1. Memory Alignment
 
 ***
 
@@ -57,6 +60,42 @@ free(pvowels);
 We used array notations to traverse the blocks of memory as if pvowels is an array. However, remember that pvowels actually is a pointer. **Pointers and arrays, in general, are not the same thing.**
 
 So when is this useful? Remember that while declaring an array, the number of elements that it would contain must be known beforehand. Therefore, in some scenarios it might happen that the space allocated for an array is either too less than the desired space or too much more. However, by using dynamic memory allocation, one can allocate just as much memory as required by a program. Moreover, unused memory can be freed as soon as it is no longer required by invoking the free() function. On the downside, with dynamic memory allocation, one must responsibly call free() wherever relevant. Otherwise, memory leaks would occur.
+
+#### `realloc` Re-allocates memory
+when you are not in need of memory anymore then you should release that memory by calling the function `free`. Alternatively, you can increase or decrease the size of an allocated memory block by calling the function `realloc`:
+```c
+Live Demo
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+
+   char name[100];
+   char *description;
+
+   strcpy(name, "Yiran Jing");
+
+   /* allocate memory dynamically */
+   description = malloc( 30 * sizeof(char) );
+   strcpy( description, "I'm a 4-th year students. ");
+	
+   /* suppose you want to store bigger description */
+   description = realloc( description, 100 * sizeof(char) );
+   strcat( description, "And I love crossfit!");
+	
+   printf("Name = %s\n", name );
+   printf("Description: %s\n", description );
+
+   /* release memory using free() function */
+   free(description);
+}
+```
+```
+Name = Yiran Jing
+Description: I'm a 4-th year students. And I love crossfit!
+```
+
 
 ***
 ## Memory Alignment
