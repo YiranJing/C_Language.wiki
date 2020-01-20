@@ -112,6 +112,22 @@ int main( ) {
    printf( "data.str : %s\n", data.str); // data.str : C Programming
 }
 ```
+Combining this with a structure allows you to create a "tagged" union which can be used to store multiple different types, one at a time. For example, you might have a "number" struct, the size of the struct is just the size of the int type + the size of the largest type in the union (the double):
+```c
+struct operator {
+    int type;
+    union {
+      int intNum;
+      float floatNum;
+      double doubleNum;
+    } types;
+};
+// Use
+operator op;
+op.type = 0; // int, probably better as an enum or macro constant
+op.types.intNum = 352;
+```
+
 
 ***
 
@@ -139,8 +155,10 @@ Linked list is **a set of dynamically allocated nodes, each node contains one va
 ```c
 /* Define a linked list node */
 typedef struct node {
-    int val;
-    struct node * next;
+    int val; //Information stored within the node. This is a pointer to where the actual
+    data is stored.
+    struct node * next; // Pointer to point to next node. This is just an address of the next
+    node struct.
 } node_t;
 
 /* define the head */
